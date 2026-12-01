@@ -1971,7 +1971,7 @@ function App() {
 		if (notificationActive && showUpdatePulse) return 200;
 		if (notificationActive && notifications.notice)
 			return Math.min(400 + Math.max(0, scales.font - 1) * 100, window.innerWidth / scale - 48);
-		if (showGithubActivity) return Math.min(compactWidth + 130, window.innerWidth / scale - 48);
+		if (showGithubActivity) return Math.min(compactWidth + 144, window.innerWidth / scale - 48);
 		if (showCompactMusicIcons) {
 			const artVisible = settingsAlbumArtEnabled || showMusicOnStatusHover;
 			return (
@@ -2755,7 +2755,8 @@ function App() {
 																		e.stopPropagation();
 																		openNotch("github");
 																	}}
-																	aria-label="Ver publicación en GitHub"
+															aria-label={`Ver actividad en GitHub: ${githubActivity.label}`}
+															title={githubActivity.label}
 																>
 																	<GithubIcon size={17} />
 																	<span>{githubActivity.label}</span>

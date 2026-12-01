@@ -5,6 +5,7 @@ export type GitHubRun = {
 	conclusion: string | null;
 	updated_at: string;
 	html_url: string;
+	path?: string;
 };
 
 export type GitHubActivity = {
@@ -28,7 +29,9 @@ export function currentGitHubActivity(
 	runs: GitHubRun[]
 ): GitHubActivity | null {
 	const active = runs
-		.filter((run) => run.status !== "completed")
+		.filter(
+			(run) => run.status !== "completed" && run.path !== "dynamic/dependabot/dependabot-updates"
+		)
 		.sort((a, b) => Date.parse(b.updated_at) - Date.parse(a.updated_at))[0];
 	if (!active) return null;
 	const release = /release|publish|deploy/i.test(active.name);

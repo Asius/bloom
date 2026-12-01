@@ -341,6 +341,9 @@
 	display: flex;
 	align-items: center;
 	gap: 7px;
+	width: 130px;
+	min-width: 0;
+	box-sizing: border-box;
 	border: 0;
 	background: transparent;
 	color: inherit;
@@ -351,6 +354,10 @@
 .github-activity:focus-visible {
 	outline: 2px solid currentColor;
 	border-radius: 5px;
+}
+
+.github-activity > svg {
+	flex: 0 0 auto;
 }
 
 .github-spin {
@@ -368,12 +375,16 @@
 }
 
 .github-activity > span {
-	display: flex;
-	flex-direction: column;
-	gap: 4px;
+	display: block;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
 }
 .github-activity > span::after {
 	content: "";
+	display: block;
+	margin-top: 4px;
 	width: 70px;
 	height: 4px;
 	border-radius: 8px;
