@@ -31,7 +31,13 @@ describe("actividad y avisos de GitHub", () => {
 	});
 
 	test("ignora tareas internas de Dependabot en la isla y conserva otras ejecuciones", () => {
-		const dependabot = run({ id: 8, name: "bun in /. - Update", status: "queued", path: "dynamic/dependabot/dependabot-updates", updated_at: "2026-11-02T12:05:00Z" });
+		const dependabot = run({
+			id: 8,
+			name: "bun in /. - Update",
+			status: "queued",
+			path: "dynamic/dependabot/dependabot-updates",
+			updated_at: "2026-11-02T12:05:00Z"
+		});
 		expect(currentGitHubActivity("Asius/bloom", [dependabot])).toBeNull();
 		expect(currentGitHubActivity("Asius/bloom", [dependabot, run()])?.label).toBe("CI · En curso");
 	});

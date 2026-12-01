@@ -2755,8 +2755,8 @@ function App() {
 																		e.stopPropagation();
 																		openNotch("github");
 																	}}
-															aria-label={`Ver actividad en GitHub: ${githubActivity.label}`}
-															title={githubActivity.label}
+																	aria-label={`Ver actividad en GitHub: ${githubActivity.label}`}
+																	title={githubActivity.label}
 																>
 																	<GithubIcon size={17} />
 																	<span>{githubActivity.label}</span>
